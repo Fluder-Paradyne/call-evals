@@ -3,6 +3,25 @@ name = "call-evals"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "apscheduler>=3.11.2",
     "fastapi>=0.136.3",
+    "httpx>=0.28.1",
+    "openai>=2.38.0",
+    "pydantic-settings>=2.14.1",
+    "sqlalchemy>=2.0.50",
     "uvicorn>=0.48.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.4.0",
+    "respx>=0.23.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::DeprecationWarning",
 ]
